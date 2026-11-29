@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "incremental": false,
+    "allowJs": false,
+    "outDir": "./types",
+    "rootDir": "../.."
+  },
+  "include": [],
+  "files": ["entry.ts"]
+}
