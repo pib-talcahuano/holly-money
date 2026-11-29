@@ -25,7 +25,12 @@ const eslintConfig = [
       ".worktrees/**",
       ".claude/**",
       "scripts/**",
-      "modernizaci-n-de-aplicaci-n/**"
+      "modernizaci-n-de-aplicaci-n/**",
+      // design-sync (Design System artifact): previews import the bundle's global
+      // "iglesia-contable", plus generated build output and staged scripts
+      ".design-sync/**",
+      ".ds-sync/**",
+      "ds-bundle/**"
     ]
   },
   ...nextVitals,
