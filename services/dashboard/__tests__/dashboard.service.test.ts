@@ -24,6 +24,8 @@ const emptySummary = {
   totalIncome: 0,
   totalExpense: 0,
   movementCount: 0,
+  openingBalance: 0,
+  closingBalance: 0,
   series: [],
   categoryBreakdown: []
 }
@@ -70,13 +72,17 @@ describe("dashboardService.getSummary", () => {
     await expect(dashboardService.getSummary()).rejects.toThrow("boom")
   })
 
-  it("maps summary totals and current balance", async () => {
+  it("maps summary totals and takes the current balance from closingBalance", async () => {
     mockRpc.mockResolvedValue({
       data: {
         totalIncome: 15000,
         totalExpense: 5000,
         movementCount: 3,
-        series: [{ month: "2026-07", income: 15000, expense: 5000 }],
+        // Includes a 6523112 non-operating opening balance and earlier movements, which is why
+        // it is not totalIncome − totalExpense.
+        openingBalance: 2000,
+        closingBalance: 6535112,
+        series: [{ month: "2026-07", income: 15000, expense: 5000, adjustment: 6523112 }],
         categoryBreakdown: [{ category: "Diezmo", total: 15000 }]
       },
       error: null
@@ -87,8 +93,15 @@ describe("dashboardService.getSummary", () => {
     expect(result.kpis).toEqual({
       totalIncome: 15000,
       totalExpense: 5000,
-      currentBalance: 10000,
+      currentBalance: 6535112,
       movementCount: 3
+    })
+    expect(result.openingBalance).toBe(2000)
+    expect(result.incomeExpenseSeries).toHaveLength(1)
+    expect(result.incomeExpenseSeries[0]).toMatchObject({
+      income: 15000,
+      expense: 5000,
+      adjustment: 6523112
     })
     expect(result.categoryBreakdown).toEqual([{ category: "Diezmo", total: 15000 }])
   })

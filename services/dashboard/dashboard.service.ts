@@ -2,7 +2,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin"
 import { severanceReserveService } from "@/services/payroll/severance-reserve.service"
 import { ministryLeftoverService } from "@/services/ministries/ministry-leftover.service"
 
-type SeriesItem = { name: string; income: number; expense: number }
+type SeriesItem = { name: string; income: number; expense: number; adjustment: number }
 type CategoryItem = { category: string; total: number }
 type MinistryLeftoverTotal = {
   ministry_id: string
@@ -21,7 +21,9 @@ type RpcResult = {
   totalIncome: number
   totalExpense: number
   movementCount: number
-  series: Array<{ month: string; income: number; expense: number }>
+  openingBalance: number
+  closingBalance: number
+  series: Array<{ month: string; income: number; expense: number; adjustment: number }>
   categoryBreakdown: Array<{ category: string; total: number }>
 }
 
@@ -66,7 +68,8 @@ export const dashboardService = {
     const incomeExpenseSeries: SeriesItem[] = summary.series.map((s) => ({
       name: formatMonthES(s.month),
       income: Number(s.income),
-      expense: Number(s.expense)
+      expense: Number(s.expense),
+      adjustment: Number(s.adjustment)
     }))
 
     const ministryLeftoverTotals: MinistryLeftoverTotal[] | null = leftoverRows
@@ -89,9 +92,12 @@ export const dashboardService = {
       kpis: {
         totalIncome: Number(summary.totalIncome),
         totalExpense: Number(summary.totalExpense),
-        currentBalance: Number(summary.totalIncome) - Number(summary.totalExpense),
+        // Net of every active movement up to the end of the period — not just the period's
+        // income − expense — and including non-operating movements (opening balance).
+        currentBalance: Number(summary.closingBalance),
         movementCount: Number(summary.movementCount)
       },
+      openingBalance: Number(summary.openingBalance),
       incomeExpenseSeries,
       categoryBreakdown: summary.categoryBreakdown.map(
         (c): CategoryItem => ({
