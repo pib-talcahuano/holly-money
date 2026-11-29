@@ -128,6 +128,8 @@ export default async function MovementsPage({ searchParams }: Props) {
             <Button
               variant="outline"
               render={page > 1 ? <Link href={buildUrl(page - 1)} /> : undefined}
+              // A link when there is a previous page, a disabled native <button> otherwise.
+              nativeButton={page <= 1}
               disabled={page <= 1}
               className="gap-1"
             >
@@ -137,6 +139,7 @@ export default async function MovementsPage({ searchParams }: Props) {
             <Button
               variant="outline"
               render={page < totalPages ? <Link href={buildUrl(page + 1)} /> : undefined}
+              nativeButton={page >= totalPages}
               disabled={page >= totalPages}
               className="gap-1"
             >
