@@ -134,7 +134,7 @@ export default async function DashboardPage({
           <p className="text-xs text-muted-foreground mb-3.5">
             Distribución del período · {formatCLP(data.kpis.totalExpense)}
           </p>
-          <CategoryChart data={data.categoryBreakdown} />
+          <CategoryChart data={data.categoryBreakdown} total={data.kpis.totalExpense} />
         </div>
       </div>
 
