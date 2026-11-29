@@ -575,7 +575,7 @@ export function MinistryDetailClient({
                     <DialogHeader>
                       <DialogTitle>Eliminar ministerio</DialogTitle>
                       <DialogDescription>
-                        Solo se pueden eliminar ministerios sin historial. Escribe{" "}
+                        Solo se pueden eliminar ministerios sin solicitudes ni presupuestos; las asignaciones y delegados se eliminan junto con el ministerio. Escribe{" "}
                         <strong>{ministry.name}</strong> para confirmar.
                       </DialogDescription>
                     </DialogHeader>
