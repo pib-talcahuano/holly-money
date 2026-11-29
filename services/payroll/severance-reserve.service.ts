@@ -16,6 +16,9 @@ export const severanceReserveService = {
     const { data, error } = await db
       .from("severance_reserve_adjustments")
       .select("*, users(id, full_name)")
+      // Most recent month first. created_at alone is ambiguous when several months are
+      // registered at once (e.g. a bulk import), so it only breaks ties within a month.
+      .order("period", { ascending: false })
       .order("created_at", { ascending: false })
     if (error) throw error
     return data

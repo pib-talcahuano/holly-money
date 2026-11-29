@@ -22,7 +22,7 @@ import {
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyMedia } from "@/components/ui/empty"
 import { BarChart2, TrendingUp as TrendUpIcon } from "lucide-react"
 
-type SeriesItem = { name: string; income: number; expense: number }
+type SeriesItem = { name: string; income: number; expense: number; adjustment?: number }
 const incomeExpenseConfig = {
   income: {
     label: "Ingresos",
@@ -127,17 +127,22 @@ const balanceConfig = {
 } satisfies ChartConfig
 
 export const BalanceHistoryChart = memo(function BalanceHistoryChart({
-  data
+  data,
+  openingBalance = 0
 }: {
   data: SeriesItem[]
+  // Balance carried in from before the first month shown.
+  openingBalance?: number
 }) {
   const balanceSeries = useMemo(() => {
-    let running = 0
+    let running = openingBalance
     return data.map((item) => {
-      running += item.income - item.expense
+      // adjustment = non-operating movements (e.g. opening balance): they move the balance
+      // without being income or expense.
+      running += item.income - item.expense + (item.adjustment ?? 0)
       return { name: item.name, balance: running }
     })
-  }, [data])
+  }, [data, openingBalance])
 
   if (!balanceSeries.length) {
     return (

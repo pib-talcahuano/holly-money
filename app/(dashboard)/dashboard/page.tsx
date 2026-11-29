@@ -42,6 +42,11 @@ export default async function DashboardPage({
     { from, to },
     { includeFinanceWidgets: canViewFinanceWidgets }
   )
+  // Saldo actual = saldo inicial + neto del período. The starting balance is everything that is
+  // not operating income/expense of the period: the carry-over from before the period plus any
+  // non-operating movement inside it (e.g. the opening balance on a treasury handover).
+  const periodNet = data.kpis.totalIncome - data.kpis.totalExpense
+  const startingBalance = data.kpis.currentBalance - periodNet
 
   return (
     <div className="flex flex-col">
@@ -66,7 +71,18 @@ export default async function DashboardPage({
             <p className="font-heading text-[26px] font-extrabold tracking-tight tabular-nums mb-3">
               {formatCLP(data.kpis.currentBalance)}
             </p>
-            <p className="text-xs text-primary-foreground/65">Al cierre del período</p>
+            <p className="text-xs text-primary-foreground/65 mb-2.5">Al cierre del período</p>
+            <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-0.5 border-t border-primary-foreground/15 pt-2 text-xs tabular-nums">
+              <dt className="text-primary-foreground/65">Saldo inicial</dt>
+              <dd className="text-right font-semibold text-primary-foreground/90">
+                {formatCLP(startingBalance)}
+              </dd>
+              <dt className="text-primary-foreground/65">Neto del período</dt>
+              <dd className="text-right font-semibold text-primary-foreground/90">
+                {periodNet < 0 ? "−" : "+"}
+                {formatCLP(Math.abs(periodNet))}
+              </dd>
+            </dl>
           </div>
 
           <div className="px-5 py-[18px]">
@@ -116,7 +132,7 @@ export default async function DashboardPage({
         <p className="text-xs text-muted-foreground mb-3.5">
           Saldo acumulado al cierre de cada mes
         </p>
-        <BalanceHistoryChart data={data.incomeExpenseSeries} />
+        <BalanceHistoryChart data={data.incomeExpenseSeries} openingBalance={data.openingBalance} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-3.5 mb-3.5">

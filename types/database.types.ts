@@ -907,6 +907,7 @@ export type Database = {
           description: string | null
           id: string
           is_active: boolean
+          is_non_operating: boolean
           is_system: boolean
           movement_type: Database["public"]["Enums"]["movement_type"]
           name: string
@@ -919,6 +920,7 @@ export type Database = {
           description?: string | null
           id?: string
           is_active?: boolean
+          is_non_operating?: boolean
           is_system?: boolean
           movement_type: Database["public"]["Enums"]["movement_type"]
           name: string
@@ -930,6 +932,7 @@ export type Database = {
           description?: string | null
           id?: string
           is_active?: boolean
+          is_non_operating?: boolean
           is_system?: boolean
           movement_type?: Database["public"]["Enums"]["movement_type"]
           name?: string

@@ -36,6 +36,9 @@ type SeveranceAdjustment = Awaited<
   ReturnType<typeof severanceReserveService.listAdjustments>
 >[number]
 
+// The severance card shows the latest entries; the rest open on demand.
+const RECENT_ADJUSTMENTS = 3
+
 type PayrollFormValues = Omit<CreatePayrollInput, "lines" | "liquidacion"> & {
   lines: (Omit<CreatePayrollInput["lines"][number], "amount"> & { amount: string })[]
   liquidacion?: CreatePayrollInput["liquidacion"]
@@ -387,7 +390,10 @@ export function PayrollClient({
 }) {
   const router = useRouter()
   const [payrollOpen, setPayrollOpen] = useState(false)
-  const recentAdjustments = severanceAdjustments.slice(0, 3)
+  const [showAllAdjustments, setShowAllAdjustments] = useState(false)
+  const visibleAdjustments = showAllAdjustments
+    ? severanceAdjustments
+    : severanceAdjustments.slice(0, RECENT_ADJUSTMENTS)
 
   const defaultLines = () => [emptyLine("Sueldo pastor"), emptyLine("Imposiciones")]
 
@@ -472,9 +478,9 @@ export function PayrollClient({
           </p>
         </div>
 
-        {recentAdjustments.length > 0 && (
+        {visibleAdjustments.length > 0 && (
           <div className="flex flex-col gap-2">
-            {recentAdjustments.map((adj) => (
+            {visibleAdjustments.map((adj) => (
               <div
                 key={adj.id}
                 className="flex items-center justify-between rounded-[9px] bg-white/10 px-3 py-[9px]"
@@ -488,6 +494,18 @@ export function PayrollClient({
                 </span>
               </div>
             ))}
+            {severanceAdjustments.length > RECENT_ADJUSTMENTS && (
+              <button
+                type="button"
+                onClick={() => setShowAllAdjustments((v) => !v)}
+                aria-expanded={showAllAdjustments}
+                className="mt-1 self-start rounded-[7px] text-xs font-semibold text-sidebar-foreground/80 underline-offset-4 hover:text-sidebar-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-foreground/60"
+              >
+                {showAllAdjustments
+                  ? "Ver solo los últimos"
+                  : `Ver todos los abonos (${severanceAdjustments.length})`}
+              </button>
+            )}
           </div>
         )}
       </div>
