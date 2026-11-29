@@ -1,0 +1,10 @@
+/* Design-sync stylesheet: the app's own globals.css, compiled by Tailwind v4 for the Design System
+   bundle. Manrope is loaded by next/font in the app (app/layout.tsx); here it comes from Google
+   Fonts and fills the same --font-manrope variable. */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "../app/globals.css";
+@source "./previews";
+
+:root {
+  --font-manrope: "Manrope";
+}

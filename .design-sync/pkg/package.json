@@ -1,0 +1,7 @@
+{
+  "name": "iglesia-contable",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Design-sync descriptor for the app's UI kit (components/ui). Not an installable package: .design-sync/build.mjs generates dist/ and types/ next to it.",
+  "types": "types/index.d.ts"
+}

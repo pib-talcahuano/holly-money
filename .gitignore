@@ -55,3 +55,12 @@ next-env.d.ts
 
 # playwright-cli session artifacts
 .playwright-cli/
+
+# design-sync (Design System artifact sync): staged scripts, build output and machine state
+/.ds-sync/
+/ds-bundle/
+/.design-sync/.cache/
+/.design-sync/learnings/
+/.design-sync/node_modules
+/.design-sync/pkg/dist/
+/.design-sync/pkg/types/

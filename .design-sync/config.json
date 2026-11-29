@@ -1,0 +1,169 @@
+{
+  "pkg": "iglesia-contable",
+  "globalName": "HollyMoney",
+  "shape": "package",
+  "srcDir": "../../components/ui",
+  "tsconfig": "../../tsconfig.json",
+  "buildCmd": "node .design-sync/build.mjs",
+  "cssEntry": "dist/app.css",
+  "entry": ".design-sync/pkg/entry.ts",
+  "componentSrcMap": {
+    "Alert": "../../components/ui/alert.tsx",
+    "Autocomplete": "../../components/ui/autocomplete.tsx",
+    "Avatar": "../../components/ui/avatar.tsx",
+    "Badge": "../../components/ui/badge.tsx",
+    "Breadcrumb": "../../components/ui/breadcrumb.tsx",
+    "Bubble": "../../components/ui/bubble.tsx",
+    "Button": "../../components/ui/button.tsx",
+    "Calendar": "../../components/ui/calendar.tsx",
+    "Card": "../../components/ui/card.tsx",
+    "ChartContainer": "../../components/ui/chart.tsx",
+    "Collapsible": "../../components/ui/collapsible.tsx",
+    "Command": "../../components/ui/command.tsx",
+    "CurrencyInput": "../../components/ui/currency-input.tsx",
+    "DatePicker": "../../components/ui/date-picker.tsx",
+    "DateRangePicker": "../../components/ui/date-range-picker.tsx",
+    "Dialog": "../../components/ui/dialog.tsx",
+    "DropdownMenu": "../../components/ui/dropdown-menu.tsx",
+    "Empty": "../../components/ui/empty.tsx",
+    "Field": "../../components/ui/field.tsx",
+    "Input": "../../components/ui/input.tsx",
+    "InputGroup": "../../components/ui/input-group.tsx",
+    "Item": "../../components/ui/item.tsx",
+    "Label": "../../components/ui/label.tsx",
+    "Marker": "../../components/ui/marker.tsx",
+    "NativeSelect": "../../components/ui/native-select.tsx",
+    "PasswordInput": "../../components/ui/password-input.tsx",
+    "Popover": "../../components/ui/popover.tsx",
+    "RichText": "../../components/ui/rich-text.tsx",
+    "RichTextEditor": "../../components/ui/rich-text-editor.tsx",
+    "Separator": "../../components/ui/separator.tsx",
+    "Sheet": "../../components/ui/sheet.tsx",
+    "Sidebar": "../../components/ui/sidebar.tsx",
+    "Skeleton": "../../components/ui/skeleton.tsx",
+    "Spinner": "../../components/ui/spinner.tsx",
+    "Tabs": "../../components/ui/tabs.tsx",
+    "Textarea": "../../components/ui/textarea.tsx",
+    "Toaster": "../../components/ui/sonner.tsx",
+    "Tooltip": "../../components/ui/tooltip.tsx"
+  },
+  "guidelinesGlob": [],
+  "overrides": {
+    "Dialog": {
+      "cardMode": "single",
+      "viewport": "720x520"
+    },
+    "Sheet": {
+      "cardMode": "single",
+      "viewport": "900x560"
+    },
+    "Popover": {
+      "cardMode": "single",
+      "viewport": "560x380"
+    },
+    "DropdownMenu": {
+      "cardMode": "single",
+      "viewport": "560x420"
+    },
+    "Tooltip": {
+      "cardMode": "single",
+      "viewport": "480x220"
+    },
+    "Autocomplete": {
+      "cardMode": "single",
+      "viewport": "560x420"
+    },
+    "DatePicker": {
+      "cardMode": "single",
+      "viewport": "560x460"
+    },
+    "DateRangePicker": {
+      "cardMode": "single",
+      "viewport": "820x480"
+    },
+    "Toaster": {
+      "cardMode": "single",
+      "viewport": "640x320"
+    },
+    "Sidebar": {
+      "cardMode": "single",
+      "viewport": "960x600"
+    },
+    "ChartContainer": {
+      "cardMode": "column"
+    },
+    "Command": {
+      "cardMode": "column"
+    },
+    "Item": {
+      "cardMode": "column"
+    },
+    "RichTextEditor": {
+      "cardMode": "column"
+    },
+    "Breadcrumb": {
+      "cardMode": "column"
+    },
+    "Alert": {
+      "cardMode": "column"
+    },
+    "Badge": {
+      "cardMode": "column"
+    },
+    "Bubble": {
+      "cardMode": "column"
+    },
+    "Card": {
+      "cardMode": "column"
+    },
+    "Collapsible": {
+      "cardMode": "column"
+    },
+    "CurrencyInput": {
+      "cardMode": "column"
+    },
+    "Empty": {
+      "cardMode": "column"
+    },
+    "Field": {
+      "cardMode": "column"
+    },
+    "Input": {
+      "cardMode": "column"
+    },
+    "InputGroup": {
+      "cardMode": "column"
+    },
+    "Label": {
+      "cardMode": "column"
+    },
+    "Marker": {
+      "cardMode": "column"
+    },
+    "NativeSelect": {
+      "cardMode": "column"
+    },
+    "PasswordInput": {
+      "cardMode": "column"
+    },
+    "RichText": {
+      "cardMode": "column"
+    },
+    "Separator": {
+      "cardMode": "column"
+    },
+    "Skeleton": {
+      "cardMode": "column"
+    },
+    "Spinner": {
+      "cardMode": "column"
+    },
+    "Tabs": {
+      "cardMode": "column"
+    },
+    "Textarea": {
+      "cardMode": "column"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}
