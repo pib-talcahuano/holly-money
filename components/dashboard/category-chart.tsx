@@ -14,8 +14,10 @@ const COLORS = [
 
 // Plain CSS bars — kept out of dashboard-charts.tsx so it doesn't pull Recharts in
 // and can render on the server.
-export function CategoryChart({ data }: { data: CategoryItem[] }) {
-  const grandTotal = data.reduce((sum, item) => sum + item.total, 0)
+// `data` is only the top categories, so percentages use the period's real total
+// (when given) instead of the sum of the bars shown.
+export function CategoryChart({ data, total }: { data: CategoryItem[]; total?: number }) {
+  const grandTotal = total ?? data.reduce((sum, item) => sum + item.total, 0)
 
   if (!data.length) {
     return (
