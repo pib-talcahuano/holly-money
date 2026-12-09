@@ -164,6 +164,77 @@ describeIfLocal("RPC: get_movement_totals", () => {
     expect(data).toBeNull()
   })
 
+  describe("non-operating categories", () => {
+    // Its own marker: the opening balance is listed but not summed, so it must stay out of the
+    // fixtures that check totals() against list().
+    const openingMarker = `${marker}-OPENING`
+    let openingCategoryId = ""
+    const openingIds: string[] = []
+
+    beforeAll(async () => {
+      const admin = adminClient()
+      const { data: category, error: categoryError } = await admin
+        .from("movement_categories")
+        .insert({
+          movement_type: "INCOME",
+          name: `Totals opening ${openingMarker}`,
+          is_non_operating: true
+        })
+        .select()
+        .single()
+      if (categoryError) throw categoryError
+      openingCategoryId = category.id
+      const { data, error } = await admin
+        .from("movements")
+        .insert([
+          {
+            created_by_id: E2E_ADMIN_ID,
+            category_id: openingCategoryId,
+            notes: openingMarker,
+            movement_type: "INCOME",
+            amount: 9000,
+            movement_date: "2096-01-01T12:00:00Z",
+            status: "ACTIVE"
+          },
+          {
+            created_by_id: E2E_ADMIN_ID,
+            category_id: categoryId,
+            notes: openingMarker,
+            movement_type: "INCOME",
+            amount: 300,
+            movement_date: "2096-01-02T12:00:00Z",
+            status: "ACTIVE"
+          }
+        ])
+        .select("id")
+      if (error) throw error
+      openingIds.push(...data.map((m) => m.id))
+    })
+
+    afterAll(async () => {
+      const admin = adminClient()
+      if (openingIds.length) await admin.from("movements").delete().in("id", openingIds)
+      if (openingCategoryId) {
+        await admin.from("movement_categories").delete().eq("id", openingCategoryId)
+      }
+    })
+
+    it("leaves non-operating movements (opening balance) out of the totals", async () => {
+      const client = await signIn()
+      const totals = await movementsService.totals(client, { search: openingMarker })
+      expect(totals.income).toEqual({ total: 300, count: 1 })
+      expect(totals.net).toBe(300)
+
+      // The opening balance is still listed; it only stays out of the sum.
+      const list = await movementsService.list(client, {
+        search: openingMarker,
+        movement_type: "ALL",
+        status: "ACTIVE"
+      })
+      expect(list.count).toBe(2)
+    })
+  })
+
   describe("totals() count matches list() for the same text", () => {
     const texts: Record<string, () => string> = {
       "notes marker": () => marker,

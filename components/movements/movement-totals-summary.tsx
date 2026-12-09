@@ -67,8 +67,8 @@ export function MovementTotalsSummary({ totals, movementType }: Props) {
       </div>
       <p className="text-xs text-muted-foreground">
         {matches === 1
-          ? "Suma de la 1 coincidencia de todo el historial, no solo de esta página. Los movimientos anulados no suman."
-          : `Suma de las ${matches} coincidencias de todo el historial, no solo de esta página. Los movimientos anulados no suman.`}
+          ? "Suma de la 1 coincidencia de todo el historial, no solo de esta página. Los movimientos anulados y el saldo inicial no suman."
+          : `Suma de las ${matches} coincidencias de todo el historial, no solo de esta página. Los movimientos anulados y el saldo inicial no suman.`}
       </p>
     </section>
   )
